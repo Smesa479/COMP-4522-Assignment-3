@@ -1,0 +1,9 @@
+use a3 show dbs;
+
+db.listings.insertOne({
+    name: "Cozy Downtown Apartment",
+    neighbourhood: "Downtown",
+    room_type: "Entire home",
+    price: 120,
+    minimum_nights: 2
+});

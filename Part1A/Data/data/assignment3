@@ -1,0 +1,35 @@
+use('assignment3');
+
+
+// Q1
+db.listing.find().limit(3);
+
+// or 1. mongosh airbnb --quiet --eval 'db.listing.find().limit(3).forEach(d => printjson(d))' > q1.txt
+
+// // Q2
+// db.listing.find().limit(10).pretty()
+
+// // Q3
+// db.listing.find({ host_id: { $in: [28786243, 157114944] } });
+
+// // Q4
+// db.listing.distinct("host_name");
+
+// // Q5
+// db.listing.find(
+//   { neighbourhood_group_cleansed: "Centro", beds: { $gt: 2 } },
+//   { name: 1, neighbourhood_group_cleansed: 1, beds: 1, review_scores_rating: 1, _id: 0 }
+// ).sort({ review_scores_rating: -1 });
+
+// // Q6
+// db.listing.aggregate([
+//   { $group: { _id: { host_id: "$host_id", host_name: "$host_name" }, num_listings: { $sum: 1 } } },
+//   { $sort: { num_listings: -1 } }
+// ]);
+
+// // Q7
+// db.listing.aggregate([
+//   { $group: { _id: "$neighbourhood_group_cleansed", avg_rating: { $avg: "$review_scores_rating" } } },
+//   { $match: { avg_rating: { $gte: 95 } } },
+//   { $sort: { avg_rating: -1 } }
+// ]);

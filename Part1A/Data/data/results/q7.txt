@@ -1,0 +1,4 @@
+{
+  _id: 'Fuencarral - El Pardo',
+  avg_rating: 95.53092783505154
+}
