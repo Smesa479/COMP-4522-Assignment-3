@@ -1,6 +1,6 @@
 use('assignment3');
 
-
+// when runnung queries, run each one time, first comment out one, then uncomment the one that is going to run
 // Q1
 db.listing.find().limit(3);
 
