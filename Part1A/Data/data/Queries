@@ -1,0 +1,71 @@
+Question 1
+
+db.listings.find().limit(3) 
+
+or
+
+mongosh a3 --quiet --eval 'db.listings.find().limit(3).forEach(d => printjson(d))' > q1.txt
+
+Question 2
+
+db.listings.find().limit(10).pretty()
+
+or 
+
+mongosh a3 --quiet --eval 'db.listings.find().limit(10).pretty().forEach(d => printjson(d))' > q2.txt
+
+Question 3
+
+db.listings.find({ host_id: { $in: [13660, 101653] } })
+
+or 
+
+mongosh a3 --quiet --eval 'var r = db.listings.find({ host_id: { $in: [13660, 101653] } }).toArray(); print("Total: " + r.length); r.forEach(d => printjson(d))' > q3.txt
+
+
+
+Question 4
+
+db.listings.distinct("host_name")
+
+or
+
+mongosh a3 --quiet --eval 'var n = db.listings.distinct("host_name"); print("Unique host names: " + n.length); n.forEach(x => print(x))' > q4.txt
+
+
+Question 5
+
+
+db.listings.find(
+  { neighbourhood_group_cleansed: "Centro", beds: { $gt: 2 } },
+  { name: 1, neighbourhood_group_cleansed: 1, beds: 1, review_scores_rating: 1, _id: 0 }
+).sort({ review_scores_rating: -1 })
+
+Or 
+
+mongosh a3 --quiet --eval 'var r = db.listings.find({ neighbourhood_group_cleansed: "Centro", beds: { $gt: 2 } }, { name: 1, neighbourhood_group_cleansed: 1, beds: 1, review_scores_rating: 1, _id: 0 }).sort({ review_scores_rating: -1 }).toArray(); print("Total: " + r.length); r.forEach(d => printjson(d))' > q5.txt
+
+Question 6
+
+db.listings.aggregate([
+  { $group: { _id: { host_id: "$host_id", host_name: "$host_name" }, num_listings: { $sum: 1 } } },
+  { $sort: { num_listings: -1 } }
+])
+
+Or
+
+mongosh a3 --quiet --eval 'var r = db.listings.aggregate([{ $group: { _id: { host_id:      "$host_id", host_name: "$host_name" }, num_listings: { $sum: 1 } } }, { $sort: { num_listings: -1 } }]).toArray(); print("Hosts: " + r.length); r.forEach(d => printjson(d))' > q6.txt
+
+
+Question 7
+
+
+db.listings.aggregate([
+  { $group: { _id: "$neighbourhood_group_cleansed", avg_rating: { $avg: "$review_scores_rating" } } },
+  { $match: { avg_rating: { $gte: 95 } } },
+  { $sort: { avg_rating: -1 } }
+])
+
+Or 
+
+mongosh a3 --quiet --eval 'db.listings.aggregate([{ $group: { _id: "$neighbourhood_group_cleansed", avg_rating: { $avg: "$review_scores_rating" } } }, { $match: { avg_rating: { $gte: 95 } } }, { $sort: { avg_rating: -1 } }]).forEach(d => printjson(d))' > q7.txt
